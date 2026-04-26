@@ -1,9 +1,11 @@
 import { products } from "@/types/menu";
 import { useCart } from "@/hooks/useCart";
-import { ShoppingBag, Truck, Shield, Zap, ChevronRight } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { ShoppingBag, Truck, Shield, Zap, ChevronRight, QrCode, User } from "lucide-react";
 
-export default function HomeScreen({ onNavigate }: { onNavigate: (tab: string) => void }) {
+export default function HomeScreen({ onNavigate, onOpenQr }: { onNavigate: (tab: string) => void; onOpenQr: () => void }) {
   const { addItem } = useCart();
+  const { setRole } = useAuth();
   const popular = products.filter((p) => p.popular);
 
   return (
@@ -11,19 +13,38 @@ export default function HomeScreen({ onNavigate }: { onNavigate: (tab: string) =
       {/* Hero */}
       <div className="relative h-48 bg-white rounded-b-3xl overflow-hidden shadow-sm">
         <img src="/hero-bg.jpg" alt="CloudLounge" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-transparent" />
         <div className="absolute inset-0 flex flex-col justify-center p-6">
-          <span className="text-[#34C759] text-[10px] font-bold tracking-widest uppercase mb-1">Tienda Online</span>
-          <h2 className="text-[#1D1D1F] text-2xl font-bold leading-tight" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-            CloudLounge
-          </h2>
-          <p className="text-[#86868B] text-xs mt-1 max-w-[200px]">
-            Vapes, líquidos, resistencias y más
-          </p>
+          <div className="flex items-center justify-between">
+            <div>
+              <span className="text-[#34C759] text-[10px] font-bold tracking-widest uppercase mb-1 block">Tienda Online</span>
+              <h2 className="text-[#1D1D1F] text-2xl font-bold leading-tight" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                CloudLounge
+              </h2>
+              <p className="text-[#86868B] text-xs mt-1 max-w-[200px]">
+                Vapes, líquidos, resistencias y más
+              </p>
+            </div>
+            <button onClick={onOpenQr} className="w-10 h-10 bg-[#34C759]/10 rounded-xl flex items-center justify-center border border-[#34C759]/20">
+              <QrCode className="w-5 h-5 text-[#34C759]" />
+            </button>
+          </div>
         </div>
       </div>
 
       <div className="px-5 pt-5 pb-28 space-y-6">
+        {/* Mode switch */}
+        <button onClick={() => setRole("vendor")} className="w-full bg-white rounded-2xl p-4 flex items-center gap-3 shadow-sm ring-1 ring-black/[0.04] hover:shadow-md transition-shadow">
+          <div className="w-10 h-10 bg-[#34C759]/10 rounded-xl flex items-center justify-center">
+            <User className="w-5 h-5 text-[#34C759]" />
+          </div>
+          <div className="text-left flex-1">
+            <h4 className="text-[#1D1D1F] text-sm font-semibold">Modo Cliente</h4>
+            <p className="text-[#86868B] text-xs">Toca para cambiar a modo vendedor</p>
+          </div>
+          <ChevronRight className="w-4 h-4 text-[#C7C7CC]" />
+        </button>
+
         {/* Features */}
         <div className="flex gap-2.5">
           {[
@@ -31,7 +52,7 @@ export default function HomeScreen({ onNavigate }: { onNavigate: (tab: string) =
             { icon: Shield, label: "Garantía", sub: "30 días" },
             { icon: Zap, label: "Entrega", sub: "24-48h" },
           ].map((feat, i) => (
-            <div key={i} className="flex-1 bg-white rounded-2xl p-3 flex flex-col items-center text-center gap-1 shadow-sm">
+            <div key={i} className="flex-1 bg-white rounded-2xl p-3 flex flex-col items-center text-center gap-1 shadow-sm ring-1 ring-black/[0.04]">
               <feat.icon className="w-4 h-4 text-[#34C759]" />
               <span className="text-[#1D1D1F] text-[11px] font-semibold">{feat.label}</span>
               <span className="text-[#86868B] text-[9px]">{feat.sub}</span>
@@ -39,7 +60,7 @@ export default function HomeScreen({ onNavigate }: { onNavigate: (tab: string) =
           ))}
         </div>
 
-        {/* Categories Grid */}
+        {/* Categories */}
         <div>
           <h3 className="text-[#1D1D1F] text-base font-bold mb-3" style={{ fontFamily: 'DM Sans, sans-serif' }}>Categorías</h3>
           <div className="grid grid-cols-5 gap-2">
