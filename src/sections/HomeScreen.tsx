@@ -1,10 +1,9 @@
-import { products } from "@/types/menu";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/hooks/useAuth";
 import { ShoppingBag, Truck, Shield, Zap, ChevronRight, QrCode, User } from "lucide-react";
 
 export default function HomeScreen({ onNavigate, onOpenQr }: { onNavigate: (tab: string) => void; onOpenQr: () => void }) {
-  const { addItem } = useCart();
+  const { addItem, products } = useCart();
   const { setRole } = useAuth();
   const popular = products.filter((p) => p.popular);
 
@@ -22,7 +21,7 @@ export default function HomeScreen({ onNavigate, onOpenQr }: { onNavigate: (tab:
                 CloudLounge
               </h2>
               <p className="text-[#86868B] text-xs mt-1 max-w-[200px]">
-                Vapes, líquidos, resistencias y más
+                Vapes, liquidos, resistencias y mas
               </p>
             </div>
             <button onClick={onOpenQr} className="w-10 h-10 bg-[#34C759]/10 rounded-xl flex items-center justify-center border border-[#34C759]/20">
@@ -48,8 +47,8 @@ export default function HomeScreen({ onNavigate, onOpenQr }: { onNavigate: (tab:
         {/* Features */}
         <div className="flex gap-2.5">
           {[
-            { icon: Truck, label: "Envío gratis", sub: "+ $500" },
-            { icon: Shield, label: "Garantía", sub: "30 días" },
+            { icon: Truck, label: "Envio gratis", sub: "+ $500" },
+            { icon: Shield, label: "Garantia", sub: "30 dias" },
             { icon: Zap, label: "Entrega", sub: "24-48h" },
           ].map((feat, i) => (
             <div key={i} className="flex-1 bg-white rounded-2xl p-3 flex flex-col items-center text-center gap-1 shadow-sm ring-1 ring-black/[0.04]">
@@ -62,11 +61,11 @@ export default function HomeScreen({ onNavigate, onOpenQr }: { onNavigate: (tab:
 
         {/* Categories */}
         <div>
-          <h3 className="text-[#1D1D1F] text-base font-bold mb-3" style={{ fontFamily: 'DM Sans, sans-serif' }}>Categorías</h3>
+          <h3 className="text-[#1D1D1F] text-base font-bold mb-3" style={{ fontFamily: 'DM Sans, sans-serif' }}>Categorias</h3>
           <div className="grid grid-cols-5 gap-2">
             {[
               { name: "Vapes", img: "/products/vape-pod.jpg" },
-              { name: "Líquidos", img: "/products/e-liquid.jpg" },
+              { name: "Liquidos", img: "/products/e-liquid.jpg" },
               { name: "Coils", img: "/products/coils.jpg" },
               { name: "Hookah", img: "/products/shisha.jpg" },
               { name: "Acces.", img: "/products/drip-tips.jpg" },

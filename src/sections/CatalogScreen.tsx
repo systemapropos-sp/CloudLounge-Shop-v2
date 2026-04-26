@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { products, categories } from "@/types/menu";
+import { categories } from "@/types/menu";
 import { useCart } from "@/hooks/useCart";
 import { Search, ShoppingBag, Minus, Plus } from "lucide-react";
 
 export default function CatalogScreen() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [search, setSearch] = useState("");
-  const { addItem, items, updateQuantity } = useCart();
+  const { products, addItem, items, updateQuantity } = useCart();
 
   const filtered = products
     .filter((p) => activeCategory === "all" || p.category === activeCategory)
@@ -17,8 +17,7 @@ export default function CatalogScreen() {
   return (
     <div className="h-full flex flex-col bg-[#F5F5F7]">
       <div className="px-5 pt-5 pb-3 bg-white shadow-sm">
-        <h2 className="text-[#1D1D1F] text-xl font-bold" style={{ fontFamily: 'DM Sans, sans-serif' }}>Catálogo</h2>
-
+        <h2 className="text-[#1D1D1F] text-xl font-bold">Catalogo</h2>
         <div className="relative mt-3">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#86868B]" />
           <input
@@ -29,15 +28,10 @@ export default function CatalogScreen() {
             className="w-full h-10 bg-[#F5F5F7] rounded-xl pl-10 pr-4 text-sm text-[#1D1D1F] placeholder:text-[#C7C7CC] focus:outline-none focus:ring-2 focus:ring-[#34C759]/30"
           />
         </div>
-
         <div className="flex gap-2 overflow-x-auto no-scrollbar mt-3 pb-1">
-          <button onClick={() => setActiveCategory("all")} className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${activeCategory === "all" ? "bg-[#34C759] text-white shadow-sm" : "bg-[#F5F5F7] text-[#86868B]"}`}>
-            Todo
-          </button>
+          <button onClick={() => setActiveCategory("all")} className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${activeCategory === "all" ? "bg-[#34C759] text-white shadow-sm" : "bg-[#F5F5F7] text-[#86868B]"}`}>Todo</button>
           {categories.map((cat) => (
-            <button key={cat.id} onClick={() => setActiveCategory(cat.id)} className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${activeCategory === cat.id ? "bg-[#34C759] text-white shadow-sm" : "bg-[#F5F5F7] text-[#86868B]"}`}>
-              {cat.name}
-            </button>
+            <button key={cat.id} onClick={() => setActiveCategory(cat.id)} className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${activeCategory === cat.id ? "bg-[#34C759] text-white shadow-sm" : "bg-[#F5F5F7] text-[#86868B]"}`}>{cat.name}</button>
           ))}
         </div>
       </div>

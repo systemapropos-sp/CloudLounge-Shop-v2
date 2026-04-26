@@ -20,7 +20,7 @@ export interface Category {
 
 export const categories: Category[] = [
   { id: "vapes", name: "Vapes" },
-  { id: "liquidos", name: "Líquidos" },
+  { id: "liquidos", name: "Liquidos" },
   { id: "coils", name: "Coils" },
   { id: "hookah", name: "Hookah" },
   { id: "accesorios", name: "Accesorios" },
@@ -88,8 +88,8 @@ export const products: Product[] = [
   },
   {
     id: "charcoal",
-    name: "Carbón Coco 1kg",
-    description: "Carbón natural de coco, 72 cubos para hookah",
+    name: "Carbon Coco 1kg",
+    description: "Carbon natural de coco, 72 cubos para hookah",
     price: 300,
     image: "/products/charcoal.jpg",
     category: "hookah",
@@ -98,7 +98,7 @@ export const products: Product[] = [
   {
     id: "battery",
     name: "Sony VTC6 18650",
-    description: "Batería 3000mAh 30A alta descarga",
+    description: "Bateria 3000mAh 30A alta descarga",
     price: 210,
     image: "/products/battery.jpg",
     category: "accesorios",
